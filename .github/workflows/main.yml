@@ -1,0 +1,22 @@
+name: Main
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  soundness:
+    name: Soundness
+    uses: hdtls/swift-ci/.github/workflows/soundness.yml@main
+
+  unit-tests:
+    name: Unit tests
+    uses: hdtls/swift-ci/.github/workflows/unit_tests.yml@main
+    with:
+      linux_6_3_enabled: true
+      linux_6_4_enabled: true
+      linux_nightly_release_enabled: true
+      linux_nightly_main_enabled: true
+
+      macos_6_3_enabled: true
+      macos_6_4_enabled: true
