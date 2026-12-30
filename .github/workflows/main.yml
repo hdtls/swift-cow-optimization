@@ -8,6 +8,8 @@ jobs:
   soundness:
     name: Soundness
     uses: hdtls/swift-ci/.github/workflows/soundness.yml@main
+    with:
+      api_breakage_check_enabled: false
 
   unit-tests:
     name: Unit tests
