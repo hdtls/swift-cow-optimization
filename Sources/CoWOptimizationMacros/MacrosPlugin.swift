@@ -11,12 +11,17 @@
 //
 // ===----------------------------------------------------------------------=== //
 
-import Testing
+import SwiftCompilerPlugin
+import SwiftSyntaxMacros
 
-@testable import swift_cow_optimization
+@main
+struct MacrosPlugin: CompilerPlugin {
 
-@Test func example() async throws {
-  // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-  // Swift Testing Documentation
-  // https://developer.apple.com/documentation/testing
+  var providingMacros: [any Macro.Type] {
+    [
+      CoWOptimizationMacro.self,
+      CoWOptimizationIgnoredMacro.self,
+      CoWOptimizationTrackedMacro.self,
+    ]
+  }
 }
